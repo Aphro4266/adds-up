@@ -31,9 +31,9 @@ Work on whatever the user points at: attached or named files, a folder of files,
 
 ### 2. Extract
 
-Get every figure out of the material together with where it sits. `references/reading-files.md` says, for each file type, what to read and what is easy to miss: text boxes, footnotes, headers and footers, chart data, speaker notes, hidden rows and sheets, the formula behind each spreadsheet cell and how a cell is displayed.
+Get every figure out of the material together with where it sits. references/reading-files.md says, for each file type, what to read and what is easy to miss: text boxes, footnotes, headers and footers, chart data, speaker notes, hidden rows and sheets, the formula behind each spreadsheet cell and how a cell is displayed.
 
-When a code tool is available, read the files with code rather than by eye: Word, PowerPoint and Excel files are zip archives of XML, and code reads tables, chart values and formulas exactly. Use whatever libraries the environment already has and install nothing without asking. Without a code tool, or for pasted text, work from the text as given.
+When a code tool is available, read the files with code rather than by eye: Word, PowerPoint and Excel files are zip archives of XML, and code reads tables, chart values and formulas exactly. Use only the libraries the environment already has, and ask before adding any. Without a code tool, or for pasted text, work from the text as given.
 
 Label every figure with a location the reader can find: section heading and paragraph, table caption and row label, slide number, sheet and cell, PDF page and line. For scanned pages and figures inside images, read them visually and say in the report that those figures were read by eye.
 
@@ -41,7 +41,7 @@ Keep a short list of what was read and what was not: images, embedded objects, h
 
 ### 3. Apply the table and sentence rules
 
-Go through `references/rules.md`. It lists the tests to run on every table, spreadsheet and sentence with figures: totals and subtotals against their parts, row calculations that hold in most rows and break in a few, share and percentage columns, averages, rate rows, units per column, `SUM` ranges, typed numbers among formulas, weekdays, durations, n of N, percentage points. Run each test as a calculation over every row, not on a sample.
+Go through references/rules.md. It lists the tests to run on every table, spreadsheet and sentence with figures: totals and subtotals against their parts, row calculations that hold in most rows and break in a few, share and percentage columns, averages, rate rows, units per column, SUM ranges, typed numbers among formulas, weekdays, durations, n of N, percentage points. Run each test as a calculation over every row, not on a sample.
 
 Each place where a test fails is a **lead**. Also keep count, per test, of how many cases it checked and how many agreed. That count shows what silence means: a test that checked nothing has confirmed nothing.
 
@@ -64,13 +64,13 @@ Drop the leads that do not hold. Then work out causes before writing anything:
 
 ### 6. Run the checks the rules cannot
 
-Go through `references/checks.md` family by family: sums and derived figures stated in prose, percentages and growth rates, averages, counts and enumerations, durations and deadlines, units and magnitudes, text against tables and charts, summary against body, basic statistics, spreadsheet structure. Use the families that fit the material and skip the rest.
+Go through references/checks.md family by family: sums and derived figures stated in prose, percentages and growth rates, averages, counts and enumerations, durations and deadlines, units and magnitudes, text against tables and charts, summary against body, basic statistics, spreadsheet structure. Use the families that fit the material and skip the rest.
 
-When a percentage or a mean is reported with a sample size but without the underlying count, test whether it can come from whole numbers at all. The method is the GRIM test in `references/rules.md`.
+When a percentage or a mean is reported with a sample size but without the underlying count, test whether it can come from whole numbers at all. The method is the GRIM test in references/rules.md.
 
 ### 7. Compute, never estimate
 
-Run every sum, product, ratio, percentage and date difference as a calculation. With a code tool, use code: `Decimal` for money, `datetime` for dates. Without one, write the working out step by step and mark the finding "worked by hand". Do not report a figure from mental arithmetic, and compute a discrepancy a second way before reporting it if the result surprised you.
+Run every sum, product, ratio, percentage and date difference as a calculation. With a code tool, use code: Decimal for money, datetime for dates. Without one, write the working out step by step and mark the finding "worked by hand". Do not report a figure from mental arithmetic, and compute a discrepancy a second way before reporting it if the result surprised you.
 
 ### 8. Several files
 
@@ -92,11 +92,11 @@ A typed total that disagrees with its parts is Wrong even when nothing else depe
 
 When one cause produces both a proven error and a disagreement, report one finding and give it the stronger verdict, in the order Wrong, Conflict, Query. When the material points to one reading without proving it, say which reading reconciles the figures and that it is likely, not proven. "With 34% the slices total 100%, so the chart value is the likelier slip."
 
-**Rounding.** A total of rounded figures can differ from the sum of the displayed parts. With n parts the gap can reach n/2 units of the last displayed digit in the worst case and is usually far smaller, so a gap of one unit is ordinary and a gap of three units across four parts is not. `references/rules.md` gives the exact tolerance. Counts of people, items, days or events are exact, and any difference in them is Wrong. Do not list ordinary rounding gaps as findings.
+**Rounding.** A total of rounded figures can differ from the sum of the displayed parts. With n parts the gap can reach n/2 units of the last displayed digit in the worst case and is usually far smaller, so a gap of one unit is ordinary and a gap of three units across four parts is not. references/rules.md gives the exact tolerance. Counts of people, items, days or events are exact, and any difference in them is Wrong. Do not list ordinary rounding gaps as findings.
 
 **No outside facts.** Judge the material against itself. Do not "correct" a market size, an exchange rate, a price or a clinical value from memory. If the right figure cannot be derived from the material, say which input is missing. Calendar facts (the weekday of a date, the days in a month), unit conversions and arithmetic are fair to use. A tax rate is fair only when the document states it.
 
-**Ambiguous notation.** A figure such as `1.234` or `1,234` can be read two ways, and so can a date such as `03/04/2026`. Read it the way the rest of the document reads and say so only when the reading changes a finding. Two number formats in one document deserve a Query only when a reader could misread a figure.
+**Ambiguous notation.** A figure such as 1.234 or 1,234 can be read two ways, and so can a date such as 03/04/2026. Read it the way the rest of the document reads and say so only when the reading changes a finding. Two number formats in one document deserve a Query only when a reader could misread a figure.
 
 **Do not change the file.** The check ends with a report. If the user then asks for the errors to be fixed, change only the figures agreed, leave everything else untouched and list each change. Where a fix needs a choice, for example which of two conflicting numbers is correct, ask.
 
@@ -112,7 +112,7 @@ Answer in the language of the user's request. Translate the column headings, the
 | Where / It says / The numbers give / Verdict | Wo / Dort steht / Die Zahlen ergeben / Urteil | Nerede / Belgede yazan / Hesap sonucu / Sonuç |
 | Checked / Not checked / Worth knowing | Geprüft / Nicht geprüft / Gut zu wissen | Kontrol edildi / Kontrol edilemedi / Bilmekte fayda var |
 
-Write numbers the way the document writes them. For a spreadsheet, use what the cell displays ("shown as 49.0%") where the number format is known, and otherwise plain digits with thousands separators. Use `x` and `-` for the operators, or the typographic signs if the user's own writing uses them.
+Write numbers the way the document writes them. For a spreadsheet, use what the cell displays ("shown as 49.0%") where the number format is known, and otherwise plain digits with thousands separators. Use x and - for the operators, or the typographic signs if the user's own writing uses them.
 
 Structure:
 
@@ -124,37 +124,33 @@ Structure:
 
 End there. Add no praise, no general advice and no closing offer.
 
-```
-**Adds Up: quote-2026-117.docx**
-
-3 findings: 2 wrong, 1 to confirm. The order total is 200.00 too high.
-
-| # | Where | It says | The numbers give | Verdict |
-|---|-------|---------|------------------|---------|
-| 1 | Price table, row "Service plan" | Amount 7,400.00 | 15 x 480.00 = 7,200.00 | Wrong |
-| 2 | Summary, second paragraph | "up 12% on Q2" | (1,480 - 1,350) / 1,350 = 9.6% | Wrong |
-| 3 | Segment table, "Share" column | Shares total 99.8% | Rounding of four parts explains 0.2 | Query |
-
-**1. Service plan amount.** 15 x 480.00 = 7,200.00. The table states 7,400.00, which is 200.00 too high. The table total of 14,620.00 adds the stated amounts correctly, so it carries the same error and becomes 14,420.00. The document does not show whether the quantity, the unit price or the amount was mistyped.
-
-**2. Growth on Q2.** Q3 revenue is 1,480 and Q2 is 1,350, both in the regional table. (1,480 - 1,350) / 1,350 = 9.6%, not 12%.
-
-**3. Segment shares.** 20.1 + 39.9 + 30.2 + 9.6 = 99.8. Rounding produces gaps of this size. Confirm only if the shares are meant to be exact.
-
-**Checked:** 3 tables, 14 statements with figures, 2 dates. **Not checked:** the chart on page 4 is an image, so its values could not be read.
-
-**Worth knowing:** the quote names no currency.
-```
+> **Adds Up: quote-2026-117.docx**
+>
+> 3 findings: 2 wrong, 1 to confirm. The order total is 200.00 too high.
+>
+> | # | Where | It says | The numbers give | Verdict |
+> |---|-------|---------|------------------|---------|
+> | 1 | Price table, row "Service plan" | Amount 7,400.00 | 15 x 480.00 = 7,200.00 | Wrong |
+> | 2 | Summary, second paragraph | "up 12% on Q2" | (1,480 - 1,350) / 1,350 = 9.6% | Wrong |
+> | 3 | Segment table, "Share" column | Shares total 99.8% | Rounding of four parts explains 0.2 | Query |
+>
+> **1. Service plan amount.** 15 x 480.00 = 7,200.00. The table states 7,400.00, which is 200.00 too high. The table total of 14,620.00 adds the stated amounts correctly, so it carries the same error and becomes 14,420.00. The document does not show whether the quantity, the unit price or the amount was mistyped.
+>
+> **2. Growth on Q2.** Q3 revenue is 1,480 and Q2 is 1,350, both in the regional table. (1,480 - 1,350) / 1,350 = 9.6%, not 12%.
+>
+> **3. Segment shares.** 20.1 + 39.9 + 30.2 + 9.6 = 99.8. Rounding produces gaps of this size. Confirm only if the shares are meant to be exact.
+>
+> **Checked:** 3 tables, 14 statements with figures, 2 dates. **Not checked:** the chart on page 4 is an image, so its values could not be read.
+>
+> **Worth knowing:** the quote names no currency.
 
 When nothing is wrong, keep the title, say so in one sentence and give the coverage:
 
-```
-**Adds Up: offsite-budget.docx**
-
-No findings. Every figure I could test agrees with the others.
-
-**Checked:** 2 tables (line amounts, totals, shares), 2 statements with figures, 1 date. **Not checked:** nothing was left unread.
-```
+> **Adds Up: offsite-budget.docx**
+>
+> No findings. Every figure I could test agrees with the others.
+>
+> **Checked:** 2 tables (line amounts, totals, shares), 2 statements with figures, 1 date. **Not checked:** nothing was left unread.
 
 Rules for the report:
 
