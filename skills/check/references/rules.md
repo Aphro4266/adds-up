@@ -6,9 +6,9 @@ The tests to run in step 3, on every table, sheet and sentence with figures. Eac
 
 Use one tolerance throughout. For a stated result built from n parts:
 
-- `part_step` is the unit of the last digit shown in the parts (0.1 for 12.4, 1 for 1,280, 0.01 for 7,200.00); `stated_step` is the same for the stated result.
-- `worst = part_step x n / 2 + stated_step / 2`, the largest gap rounding can produce.
-- `spread = sqrt((part_step² x n + stated_step²) / 12)`, the gap rounding usually produces.
+- part_step is the unit of the last digit shown in the parts (0.1 for 12.4, 1 for 1,280, 0.01 for 7,200.00); stated_step is the same for the stated result.
+- worst = part_step x n / 2 + stated_step / 2, the largest gap rounding can produce.
+- spread = sqrt((part_step² x n + stated_step²) / 12), the gap rounding usually produces.
 
 Classify the gap between the stated result and the computed one:
 
@@ -39,12 +39,12 @@ Counts of people, items, days and events have no rounding: any gap is a lead. Fo
 
 ## Spreadsheets
 
-Read formulas, not only values. Compare formulas in relative form: `=B2*C2` in row 2 and `=B3*C3` in row 3 are the same formula.
+Read formulas, not only values. Compare formulas in relative form: =B2*C2 in row 2 and =B3*C3 in row 3 are the same formula.
 
-- **Error values.** `#REF!`, `#DIV/0!`, `#N/A`, `#VALUE!`, `#NAME?` in any cell, more so in cells that feed others.
+- **Error values.** #REF!, #DIV/0!, #N/A, #VALUE!, #NAME? in any cell, more so in cells that feed others.
 - **No stored result.** A formula cell with no cached value. Values then cannot be checked; say so.
 - **Number stored as text.** A text cell that parses as a number, is not a year, and sits between numeric cells. If a total is short by exactly its value, the text cell is the cause.
-- **SUM ranges.** A `SUM` whose range stops above the last number in the column, skips a numeric cell, or covers fewer rows than its sibling totals.
+- **SUM ranges.** A SUM whose range stops above the last number in the column, skips a numeric cell, or covers fewer rows than its sibling totals.
 - **Typed over a formula.** A typed number between two cells with the same formula.
 - **Formula pattern.** A formula that differs from neighbours that share one pattern.
 - **Typed among formulas.** A typed number in a column with at least three formula cells, where typed cells are no more than a fifth of the column.
@@ -56,7 +56,7 @@ Read formulas, not only values. Compare formulas in relative form: `=B2*C2` in r
 - **Durations.** A stated duration next to a start and an end date. Weeks: allow three days either way of n x 7, counting the end day or not. Days: n equals the difference, or the difference plus one. Months: whole months, plus or minus one.
 - **n of N.** "45 of 120 (37.5%)" or "45/120 (37.5%)": n x 100 / N against the stated percentage.
 - **Percentage points.** A change between two percentages called "x%": test whether x is the difference in points or the relative change, and flag the one stated if it is the other.
-- **Number formats.** Count clear decimal-comma figures (`1.250,00`) and clear decimal-point figures (`1,250.00`). Both present is a lead for a Query only if a reader could misread a figure.
+- **Number formats.** Count clear decimal-comma figures (1.250,00) and clear decimal-point figures (1,250.00). Both present is a lead for a Query only if a reader could misread a figure.
 
 ## GRIM test
 
