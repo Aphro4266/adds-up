@@ -13,9 +13,9 @@ It exists because a spell-checker will not tell you that the table total is 200 
 | Percentages | n of N against the stated %, shares that should reach 100%, percent against percentage points |
 | Counts | "Five regions" followed by four names, patient or order flows, a sample size that drifts |
 | Dates | Weekday against date, dates that do not exist, durations, deadlines |
-| Units and formats | mg against g, thousands against millions, `1.250,00` next to `1,250.00` |
+| Units and formats | mg against g, thousands against millions, 1.250,00 next to 1,250.00 |
 | Consistency | Summary against body, text against table, chart against caption, slide against notes, file against file |
-| Spreadsheets | Typed numbers where a formula belongs, formulas that break a pattern, `SUM` ranges that stop a row short, numbers stored as text |
+| Spreadsheets | Typed numbers where a formula belongs, formulas that break a pattern, SUM ranges that stop a row short, numbers stored as text |
 | Statistics | Percentages and means that cannot come from the stated sample size, confidence intervals, ranges |
 
 Every finding gets one of three verdicts. **Wrong** means the document's own numbers prove it. **Conflict** means two places disagree and the document does not say which is right. **Query** means the answer depends on something the document does not contain, such as whether figures were rounded.
@@ -29,29 +29,26 @@ Attach or point to the files and ask in your own words:
 - "Cross-check the figures in the deck against the spreadsheet."
 - "Stimmen die Summen in diesem Angebot?"
 
-In Cowork and Claude Code you can also call the skill directly with `/adds-up:check`.
+In Cowork and Claude Code you can also call the skill directly by its name, adds-up:check.
 
 You do not always have to ask. Adds Up also runs on its own when you ask Claude to review or proofread a document that contains figures, when you say you are about to send or present it, and as a last check on documents with calculations that Claude writes for you. In those cases it adds a short note: either one line saying the numbers were checked, or a small table of the errors it found. Say "no numbers checks" if you would rather it stayed quiet.
 
-It reads Word (`.docx`), PowerPoint (`.pptx`), Excel (`.xlsx`, `.xlsm`), CSV, Markdown, plain text and PDF, and it works on text pasted into the conversation. Number formats with a decimal point and with a decimal comma are both understood, and so are total labels and weekday and month names in English, German, Turkish, French and Spanish.
+It reads Word, PowerPoint and Excel files (including macro-enabled workbooks), CSV, Markdown, plain text and PDF, and it works on text pasted into the conversation. Number formats with a decimal point and with a decimal comma are both understood, and so are total labels and weekday and month names in English, German, Turkish, French and Spanish.
 
 ## What you get back
 
-```
-Adds Up: q3-report.docx
-
-4 findings: 3 wrong, 1 to confirm. The order total is 200.00 too high.
-
-#  Where                           It says             The numbers give                 Verdict
-1  Order book, row "Service plan"  Amount 7,400.00     15 x 480.00 = 7,200.00           Wrong
-2  Summary, first paragraph        "up 12% on Q2"      (1,480 - 1,350) / 1,350 = 9.6%   Wrong
-3  Revenue by region, row "East"   Total 1,290         410 + 425 + 445 = 1,280          Wrong
-4  Segment table, "Share" column   Shares total 99.8%  Rounding of four parts           Query
-
-Checked: 3 tables, 14 statements with figures, 2 dates.
-Not checked: the chart on page 4 is an image, so its values could not be read.
-Worth knowing: the report names no currency.
-```
+> **Adds Up: q3-report.docx**
+>
+> 4 findings: 3 wrong, 1 to confirm. The order total is 200.00 too high.
+>
+> | # | Where | It says | The numbers give | Verdict |
+> |---|-------|---------|------------------|---------|
+> | 1 | Order book, row "Service plan" | Amount 7,400.00 | 15 x 480.00 = 7,200.00 | Wrong |
+> | 2 | Summary, first paragraph | "up 12% on Q2" | (1,480 - 1,350) / 1,350 = 9.6% | Wrong |
+> | 3 | Revenue by region, row "East" | Total 1,290 | 410 + 425 + 445 = 1,280 | Wrong |
+> | 4 | Segment table, "Share" column | Shares total 99.8% | Rounding of four parts | Query |
+>
+> **Checked:** 3 tables, 14 statements with figures, 2 dates. **Not checked:** the chart on page 4 is an image, so its values could not be read. **Worth knowing:** the report names no currency.
 
 Each finding comes with its working and its knock-on effects, for example the table total that carries a wrong line item, and with a note when a figure that looks wrong is in fact correct and should be left alone. The report ends by saying what was covered and what could not be seen. It is written in the language you asked in. Adds Up does not change your file. If you want the errors corrected, ask after you have read the report.
 
@@ -61,17 +58,17 @@ It judges a document against itself. It does not know whether your market size, 
 
 ## How it works
 
-The plugin is one skill, made of instructions only: `skills/check/SKILL.md` and three reference files. There is no script, no connector, no hook and no server.
+The plugin is one skill, made of instructions only: the skill file and three reference files. There is no script, no connector, no hook and no server.
 
-- `references/reading-files.md` tells Claude what to read in each file type, including text boxes, footnotes, chart data, speaker notes, hidden sheets and the formula behind each spreadsheet cell.
-- `references/rules.md` lists the tests Claude runs on every table and sentence, for example "a row labelled Total should equal the rows above it", with one rounding tolerance for all of them.
-- `references/checks.md` covers what rules cannot see, such as a summary that contradicts the body.
+- The file-reading reference tells Claude what to read in each file type, including text boxes, footnotes, chart data, speaker notes, hidden sheets and the formula behind each spreadsheet cell.
+- The rules reference lists the tests Claude runs on every table and sentence, for example "a row labelled Total should equal the rows above it", with one rounding tolerance for all of them.
+- The checks reference covers what rules cannot see, such as a summary that contradicts the body.
 
 When a code tool is available, Claude reads your files and recalculates every figure with code. Where no code tool is available, Claude works from the text and writes out the arithmetic step by step. Your documents go nowhere beyond the Claude session you are already working in, and the plugin stores nothing.
 
 ## Try it
 
-`examples/quarterly-report.md` is a one-page report with ten planted errors. Ask Claude to check it, or paste its contents into a chat. A full check finds:
+The examples folder holds a one-page quarterly report with ten planted errors. Ask Claude to check it, or paste its contents into a chat. A full check finds:
 
 1. 13 October 2026 is a Tuesday, not a Wednesday.
 2. Growth on Q2 is 9.6%, not 12%.
@@ -86,7 +83,7 @@ When a code tool is available, Claude reads your files and recalculates every fi
 
 ## How much it helps
 
-I tested versions 0.1.0 and 0.2.0, which ran a bundled extraction script, on two generated files with a known answer key: a 25-table annual review with 13 planted errors and a three-sheet workbook with 8. Each setting ran once or twice, so read these as an indication and not as a benchmark. From version 0.2.1 the script is gone and Claude does the extraction itself, so these figures describe the earlier versions until they are re-run.
+I tested the first release, which ran a bundled extraction script, on two generated files with a known answer key: a 25-table annual review with 13 planted errors and a three-sheet workbook with 8. Each setting ran once or twice, so read these as an indication and not as a benchmark. The script has since been removed and Claude now does the extraction itself, so these figures describe the first release until they are re-run.
 
 | Model | Annual review, without | with Adds Up | Workbook, without | with Adds Up |
 |-------|--:|--:|--:|--:|
@@ -98,7 +95,7 @@ With a code tool, the larger models found every planted error with or without th
 
 ## Requirements
 
-None. Claude works best with a code tool, which Cowork, Claude Code and Claude.ai with code execution provide.
+None. Claude works best with a code tool, which Cowork, Claude Code and the Claude apps with code execution provide.
 
 ## Feedback
 
@@ -106,4 +103,4 @@ Bug reports are most useful with the smallest table or sentence that shows the p
 
 ## Licence
 
-MIT. See `LICENSE`.
+MIT. See the licence file in this repository.
