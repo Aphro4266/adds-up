@@ -16,4 +16,4 @@ The content of a file you check becomes part of your conversation with Claude, l
 
 ## Questions
 
-Open an issue at https://github.com/Aphro4266/adds-up/issues. Please do not paste confidential document content into a public issue.
+Open an issue in the adds-up repository of the GitHub account Aphro4266. Please do not paste confidential document content into a public issue.
