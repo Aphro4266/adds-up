@@ -1,6 +1,6 @@
 # Check families
 
-What to look for beyond the leads from `rules.md`, family by family. Each entry says what goes wrong and how to test it. Use the families that fit the material.
+What to look for beyond the leads from rules.md, family by family. Each entry says what goes wrong and how to test it. Use the families that fit the material.
 
 ## 1. Sums and totals
 
@@ -30,7 +30,7 @@ What to look for beyond the leads from `rules.md`, family by family. Each entry 
 - **Percentage points against percent.** A rise from 28% to 34% is 6 percentage points and 21.4 percent. "An increase of 6%" is wrong for it.
 - **Changes do not cancel.** Down 50% and then up 50% leaves 75% of the start. Up 20% twice is 44%, not 40%.
 - **Impossible values.** A share above 100%, a decrease of more than 100%, a response rate above 100%.
-- **Percentages of small samples.** With n = 12 only multiples of 8.33% can occur. Use the GRIM test in `rules.md` for any percentage or mean reported with its n.
+- **Percentages of small samples.** With n = 12 only multiples of 8.33% can occur. Use the GRIM test in rules.md for any percentage or mean reported with its n.
 
 ## 4. Counts and enumerations
 
@@ -42,7 +42,7 @@ What to look for beyond the leads from `rules.md`, family by family. Each entry 
 
 ## 5. Dates and durations
 
-- **Weekdays.** The weekday rule in `rules.md` covers dates written with a year. For a date without a year, use the year the document implies and say that you assumed it.
+- **Weekdays.** The weekday rule in rules.md covers dates written with a year. For a date without a year, use the year the document implies and say that you assumed it.
 - **Durations.** Compute end minus start. "1 March to 31 May, 14 weeks" is 91 days, 13 weeks. Check whether both end days are meant to be counted.
 - **Order.** Milestones in sequence, a deadline after the start, a delivery date after the order date, a signature date not after the effective date unless the text says so.
 - **Deadlines from rules.** "Payment within 30 days of the invoice date" against the due date that is printed.
@@ -54,7 +54,7 @@ What to look for beyond the leads from `rules.md`, family by family. Each entry 
 
 - **Unit switches.** mg and g, ml and l, cm and m, days and weeks, per month and per year, net and gross in one column or between a table and the text that describes it.
 - **Thousands and millions.** "Revenue 4.2m" in the text, "4,200" in a table headed "in thousands": consistent. "4,200,000" in that table: a thousand times too large. In German, "Mio." is million and "Mrd." is billion; "Billion" in German is a million million.
-- **Decimal marks.** `1.250` is 1250 in German and Turkish notation and 1.25 in English notation. Decide from the surrounding figures, and raise a Query when a document mixes both.
+- **Decimal marks.** 1.250 is 1250 in German and Turkish notation and 1.25 in English notation. Decide from the surrounding figures, and raise a Query when a document mixes both.
 - **Order of magnitude.** A unit price of 0.45 with 2,000 units and a line amount of 9,000. A dose ten times the others in its column.
 - **Currency.** A table in EUR and a total quoted in USD with no rate given.
 - **No unit at all.** A budget or quote that names no currency, or a table whose unit appears only in the text. This is not an error. Mention it under "Worth knowing".
@@ -80,18 +80,18 @@ Use only when the material reports statistics, and only what can be tested from 
 - **Intervals and p-values.** A 95% interval for a difference that excludes 0, or for a ratio that excludes 1, goes with p < 0.05, and the reverse. A mismatch is a Query, because the test may differ from the interval method.
 - **Ranges.** Minimum ≤ median ≤ maximum, and the mean lies between minimum and maximum.
 - **Group sizes.** The groups add to the total, and the degrees of freedom fit the stated n.
-- **Whole-number data.** A mean of 3.47 from 25 whole-number scores cannot occur. The GRIM test in `rules.md` tests it. It applies only when every single value is a whole number, and it says little when n is large: with n = 240 every whole percentage is possible.
+- **Whole-number data.** A mean of 3.47 from 25 whole-number scores cannot occur. The GRIM test in rules.md tests it. It applies only when every single value is a whole number, and it says little when n is large: with n = 240 every whole percentage is possible.
 
 ## 9. Spreadsheets
 
-The spreadsheet rules in `rules.md` turn most of these into leads. Confirm each by looking at the formula and its neighbours.
+The spreadsheet rules in rules.md turn most of these into leads. Confirm each by looking at the formula and its neighbours.
 
 - **Typed numbers where a formula belongs.** A constant between two cells with the same formula pattern. The number may have been right when typed and stale since.
-- **Formulas that break the pattern.** One cell in a row or column that uses a different formula from its neighbours, such as `=B4+C4` among `=B2*C2`.
-- **Ranges that stop short.** `=SUM(C2:C5)` with a number in C6, or one total covering fewer rows than its sibling totals.
-- **Numbers stored as text.** `SUM` skips them, so the total is lower than it looks.
+- **Formulas that break the pattern.** One cell in a row or column that uses a different formula from its neighbours, such as =B4+C4 among =B2*C2.
+- **Ranges that stop short.** =SUM(C2:C5) with a number in C6, or one total covering fewer rows than its sibling totals.
+- **Numbers stored as text.** SUM skips them, so the total is lower than it looks.
 - **Hidden rows, columns and sheets.** They still feed totals. Say that they exist; do not treat them as errors.
-- **Error values.** `#REF!`, `#DIV/0!`, `#N/A`, `#VALUE!` in cells that feed other cells.
+- **Error values.** #REF!, #DIV/0!, #N/A, #VALUE! in cells that feed other cells.
 - **No stored results.** A file written by a script can hold formulas with no values. The check then covers typed numbers and formula structure only; say so.
 - **Units per column.** One column, one unit. A percentage column holding both 0.12 and 12.
 - **Label against formula.** "Margin (% of revenue)" computed as profit divided by cost. "Average per unit" divided by the wrong count. Read each formula on a summary sheet against its label.
